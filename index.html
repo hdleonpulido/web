@@ -35,9 +35,10 @@
           <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
         </svg>
       </button>
-      <span class="bell" aria-hidden="true">
+      <span class="clock" aria-hidden="true">
         <svg viewBox="0 0 24 24">
-          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
         </svg>
       </span>
     </div>
@@ -45,8 +46,21 @@
   <main class="shell" id="main" tabindex="-1">
     <div class="hero">
       <section class="intro" aria-labelledby="name">
-        <p class="greeting" data-text="greeting">Hola, soy</p>
-        <h1 id="name">Hugo <br>de León Pulido</h1>
+        <div class="identity">
+          <img class="logo" src="logo2.png" alt="" width="936" height="936">
+          <div>
+            <h1 id="name">Hugo de León <br>Pulido</h1>
+            <p class="role" lang="en">Data Scientist</p>
+          </div>
+        </div>
+        <ul class="highlights">
+          <li data-text="highlight2">Martech Engineer en Merkle Spain</li>
+          <li data-text="highlight3">Graduado en Ciencia e Ingeniería de Datos por la Universidad de Oviedo</li>
+        </ul>
+        <blockquote class="motto">
+          <p data-text="motto">“La mejor forma de predecir el futuro es inventarlo.”</p>
+          <cite>— Alan Kay</cite>
+        </blockquote>
       </section>
       <div class="chart">
         <nav class="network" aria-label="Secciones" data-label="sections">

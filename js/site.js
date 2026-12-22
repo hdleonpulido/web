@@ -2,6 +2,7 @@ const root = document.documentElement;
 const nodes = [...document.querySelectorAll(".node")];
 const languageButtons = [...document.querySelectorAll("[data-lang]")];
 const themeButton = document.querySelector(".theme");
+const logo = document.querySelector(".logo");
 const network = document.querySelector(".network");
 const activationPaths = document.querySelector(".activation-paths");
 const edgePaths = [...document.querySelectorAll(".plot .edges")];
@@ -24,7 +25,9 @@ const content = {
     skip: "Saltar al contenido",
     language: "Idioma",
     theme: "Modo oscuro",
-    greeting: "Hola, soy",
+    highlight2: "Martech Engineer en Merkle Spain",
+    highlight3: "Graduado en Ciencia e Ingeniería de Datos por la Universidad de Oviedo",
+    motto: "“La mejor forma de predecir el futuro es inventarlo.”",
     sections: "Secciones",
     experience: "Experiencia",
     projects: "Proyectos",
@@ -38,7 +41,9 @@ const content = {
     skip: "Skip to content",
     language: "Language",
     theme: "Dark mode",
-    greeting: "Hi, I’m",
+    highlight2: "Martech Engineer @ Merkle Spain",
+    highlight3: "Data Science and Engineering Graduate @ University of Oviedo",
+    motto: "“The best way to predict the future is to invent it.”",
     sections: "Sections",
     experience: "Experience",
     projects: "Projects",
@@ -67,6 +72,8 @@ function savePreference(key, value) {
 function applyTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute("aria-checked", String(theme === "dark"));
+  const logoSource = theme === "light" ? "logo2-light.png" : "logo2.png";
+  if (logo.getAttribute("src") !== logoSource) logo.src = logoSource;
 }
 
 function renderConnections(completeOnClick = false) {
