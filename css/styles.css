@@ -16,7 +16,7 @@
   --line: #353c47;
   --geometry: #a9afb9;
   --grid: #353c47;
-  --accent: #ffad8b;
+  --accent: #ff6b6b;
   --accent-ink: #0c0e12;
   --font: "Roboto Slab", Georgia, serif;
   font-family: var(--font);
@@ -34,7 +34,7 @@
   --line: #b6b9bf;
   --geometry: #555b65;
   --grid: #b6b9bf;
-  --accent: #a83821;
+  --accent: #b8202f;
   --accent-ink: #f5f2eb;
 }
 
@@ -151,6 +151,48 @@ h1 {
   font-weight: 675;
   line-height: 0.94;
   letter-spacing: -0.072em;
+}
+.role {
+  margin: 1rem 0 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.highlights {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.45rem;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.45;
+}
+.highlights li {
+  overflow-wrap: break-word;
+}
+.motto {
+  margin: 1.15rem 0 0;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid var(--accent);
+  max-width: 34rem;
+}
+.motto p {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.05vw, 1rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text);
+}
+.motto cite {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  font-style: normal;
+  color: var(--muted);
 }
 .chart {
   --output: min(63%, calc(100% - 9.25rem));
@@ -347,6 +389,9 @@ html:not([data-enhanced]) .hero:has(.chapter:target) .intro { display: none; }
   .hero { gap: 1.35rem; padding-block: 2.5rem; }
   .greeting { margin-bottom: 0.6rem; }
   h1 { font-size: clamp(2.7rem, 12vw, 4.15rem); }
+  .role { margin-top: 0.75rem; }
+  .highlights { margin-top: 0.9rem; padding-top: 0.75rem; }
+  .motto { margin-top: 0.9rem; }
   .controls, .languages { gap: 0; }
   .chart { width: 100%; }
   .network { min-height: 12.5rem; }
