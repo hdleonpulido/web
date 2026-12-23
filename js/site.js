@@ -206,6 +206,16 @@ for (const node of nodes) {
     heading.scrollIntoView({ block: "nearest" });
   });
 }
+home.addEventListener("click", (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  // Swap to the home view before moving, so the browser never scrolls the old section.
+  event.preventDefault();
+  if (location.hash !== home.hash) history.pushState(null, "", home.hash);
+  selectSection();
+  const main = document.getElementById("main");
+  main.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+});
 window.addEventListener("hashchange", () => selectSection());
 
 for (const button of languageButtons) {
