@@ -395,9 +395,41 @@ html:not([data-enhanced]) .hero:has(.chapter:target) .intro { display: none; }
   line-height: 1.12;
   scroll-margin-block: 1.5rem;
 }
-.institution { margin: 0 0 1.3rem; font-weight: 650; }
-.institution span, .record p, .tools, .education { color: var(--muted); }
+.employer {
+  margin-top: 2rem;
+}
+.employer + .employer { margin-top: 3.5rem; }
+.employer-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 27%);
+  align-items: center;
+  gap: 1.25rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 2px solid var(--line);
+}
+.employer-header > div {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.employer-logo {
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: clamp(3rem, 6vw, 4.5rem);
+  padding: 0.5rem;
+  background: #fff;
+}
+.employer-logo img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+.employer-header h3 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.25; }
+.employer-header p { margin: 0.2rem 0 0; font-size: 0.875rem; color: var(--muted); }
+.record p, .record-points, .education { color: var(--muted); }
 .records { margin-top: 1.35rem; max-width: 66rem; }
+.employer .records { margin-top: 0; }
+.employer .record { padding-block: 1.6rem; }
+.employer .record:first-child { border-top: 0; }
 .record {
   border-top: 1px solid var(--line);
   padding-block: 1.2rem;
@@ -405,8 +437,9 @@ html:not([data-enhanced]) .hero:has(.chapter:target) .intro { display: none; }
 .record .date { margin: 0 0 0.3rem; color: var(--accent); }
 .record h3 { margin: 0; font-size: clamp(1.18rem, 3vw, 1.55rem); line-height: 1.3; }
 .record p { margin: 0.45rem 0 0; max-width: 72ch; }
+.record-points { max-width: 72ch; margin: 0.55rem 0 0; padding-inline-start: 1.3rem; }
+.record-points li + li { margin-top: 0.4rem; }
 .record .context { margin: 0 0 0.25rem; }
-.tools { max-width: 78ch; margin: 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 .contacts { margin-block: 1.25rem 0; }
 .contacts dt { color: var(--muted); }
 .contacts dd { margin: 0; overflow-wrap: anywhere; }
