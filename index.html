@@ -11,12 +11,6 @@
 </head>
 <body>
   <a class="skip" href="#main" data-text="skip">Saltar al contenido</a>
-  <div class="wip-corner">
-    <span class="sr-only" data-text="wip">Trabajo en curso</span>
-    <div class="wip-ribbon" aria-hidden="true">
-      <div class="wip-track"><span>WIP - WIP - WIP - WIP - </span><span>WIP - WIP - WIP - WIP - </span></div>
-    </div>
-  </div>
   <header class="masthead shell">
     <a class="home" href="#main" aria-label="Volver al inicio" data-label="back" hidden>
       <span class="home-icon" aria-hidden="true"></span>
@@ -41,6 +35,12 @@
           <path d="M12 7v5l3 2"/>
         </svg>
       </span>
+    </div>
+    <div class="wip-corner">
+      <span class="sr-only" data-text="wip">Trabajo en curso</span>
+      <div class="wip-ribbon" aria-hidden="true">
+        <div class="wip-track"><span>WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - </span><span>WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - WIP - </span></div>
+      </div>
     </div>
   </header>
   <main class="shell" id="main" tabindex="-1">
@@ -78,9 +78,9 @@
               </defs>
               <path class="edges edges-skip edges-internal" vector-effect="non-scaling-stroke" d="M11 23L69 13 M11 23L69 31 M11 23L69 50 M11 23L69 69 M11 23L69 87 M11 50L69 13 M11 50L69 31 M11 50L69 50 M11 50L69 69 M11 50L69 87 M11 77L69 13 M11 77L69 31 M11 77L69 50 M11 77L69 69 M11 77L69 87"/>
               <path class="edges edges-internal" vector-effect="non-scaling-stroke" d="M11 23L39 13 M11 23L39 31 M11 23L39 50 M11 23L39 69 M11 23L39 87 M11 50L39 13 M11 50L39 31 M11 50L39 50 M11 50L39 69 M11 50L39 87 M11 77L39 13 M11 77L39 31 M11 77L39 50 M11 77L39 69 M11 77L39 87 M39 13L69 13 M39 13L69 31 M39 13L69 50 M39 13L69 69 M39 13L69 87 M39 31L69 13 M39 31L69 31 M39 31L69 50 M39 31L69 69 M39 31L69 87 M39 50L69 13 M39 50L69 31 M39 50L69 50 M39 50L69 69 M39 50L69 87 M39 69L69 13 M39 69L69 31 M39 69L69 50 M39 69L69 69 M39 69L69 87 M39 87L69 13 M39 87L69 31 M39 87L69 50 M39 87L69 69 M39 87L69 87"/>
-              <path class="edges edges-output-experience" vector-effect="non-scaling-stroke" d="M69 13L100 23 M69 31L100 23 M69 50L100 23"/>
-              <path class="edges edges-output-projects" vector-effect="non-scaling-stroke" d="M69 31L100 50 M69 50L100 50 M69 69L100 50"/>
-              <path class="edges edges-output-contact" vector-effect="non-scaling-stroke" d="M69 50L100 77 M69 69L100 77 M69 87L100 77"/>
+              <path class="edges edges-output-about" vector-effect="non-scaling-stroke" d="M69 13L100 23 M69 31L100 23 M69 50L100 23"/>
+              <path class="edges edges-output-experience" vector-effect="non-scaling-stroke" d="M69 31L100 50 M69 50L100 50 M69 69L100 50"/>
+              <path class="edges edges-output-projects" vector-effect="non-scaling-stroke" d="M69 50L100 77 M69 69L100 77 M69 87L100 77"/>
               <path class="signal" style="--pulse-order: 0" pathLength="100" vector-effect="non-scaling-stroke" d="M11 23L39 13L69 13L100 23"/>
               <path class="signal" style="--pulse-order: 3" pathLength="100" vector-effect="non-scaling-stroke" d="M11 50L39 31L69 31L100 23"/>
               <path class="signal" style="--pulse-order: 6" pathLength="100" vector-effect="non-scaling-stroke" d="M11 23L39 50L69 50L100 23"/>
@@ -108,6 +108,10 @@
               <circle cx="69%" cy="87%" r="6"/>
             </g>
           </svg>
+          <a class="node about" href="#sobre-mi">
+            <span class="node-dot" aria-hidden="true"></span>
+            <span class="node-name" data-text="about">Sobre mí</span>
+          </a>
           <a class="node experience" href="#experiencia">
             <span class="node-dot" aria-hidden="true"></span>
             <span class="node-name" data-text="experience">Experiencia</span>
@@ -115,10 +119,6 @@
           <a class="node projects" href="#proyectos">
             <span class="node-dot" aria-hidden="true"></span>
             <span class="node-name" data-text="projects">Proyectos</span>
-          </a>
-          <a class="node contact" href="#contacto">
-            <span class="node-dot" aria-hidden="true"></span>
-            <span class="node-name" data-text="contact">Contacto</span>
           </a>
         </nav>
       </div>
@@ -151,7 +151,6 @@
             </article>
           </div>
           <p class="tools"><strong>Herramientas.</strong> BigQuery, Apache Spark y Airflow para ingeniería de datos. Scikit-learn, TensorFlow, PyTorch y OpenCV para aprendizaje automático y visión por computador.</p>
-          <p class="education">Me gradué en Ciencia e Ingeniería de Datos en la Universidad de Oviedo en 2025. Desde 2026 curso el Máster Universitario en Ingeniería Informática en la Universitat Oberta de Catalunya.</p>
         </section>
         <section id="proyectos" class="chapter" aria-labelledby="projects-title">
           <h2 id="projects-title">Proyectos</h2>
@@ -183,8 +182,10 @@
             </article>
           </div>
         </section>
-        <section id="contacto" class="chapter" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contacto</h2>
+        <section id="sobre-mi" class="chapter" aria-labelledby="about-title">
+          <h2 id="about-title">Sobre mí</h2>
+          <p class="education">Me gradué en Ciencia e Ingeniería de Datos en la Universidad de Oviedo en 2025. Desde 2026 curso el Máster Universitario en Ingeniería Informática en la Universitat Oberta de Catalunya.</p>
+          <h3 id="contacto">Contacto</h3>
           <dl class="contacts">
             <dt>Correo electrónico</dt>
             <dd><a href="mailto:hugodeleonpulido@gmail.com">hugodeleonpulido@gmail.com</a></dd>
@@ -226,7 +227,6 @@
           </article>
         </div>
         <p class="tools"><strong>Tools.</strong> BigQuery, Apache Spark and Airflow for data engineering. Scikit-learn, TensorFlow, PyTorch and OpenCV for machine learning and computer vision.</p>
-        <p class="education">I graduated in Data Science and Engineering from the University of Oviedo in 2025. In 2026 I began a master’s degree in Computer Engineering at the Universitat Oberta de Catalunya.</p>
       </section>
       <section id="proyectos" class="chapter" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
@@ -258,8 +258,10 @@
           </article>
         </div>
       </section>
-      <section id="contacto" class="chapter" aria-labelledby="contact-title">
-        <h2 id="contact-title">Contact</h2>
+      <section id="sobre-mi" class="chapter" aria-labelledby="about-title">
+        <h2 id="about-title">About me</h2>
+        <p class="education">I graduated in Data Science and Engineering from the University of Oviedo in 2025. In 2026 I began a master’s degree in Computer Engineering at the Universitat Oberta de Catalunya.</p>
+        <h3 id="contacto">Contact</h3>
         <dl class="contacts">
           <dt>Email</dt>
           <dd><a href="mailto:hugodeleonpulido@gmail.com">hugodeleonpulido@gmail.com</a></dd>
