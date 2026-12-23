@@ -41,6 +41,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; }
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; }
 a { color: inherit; }
@@ -66,6 +70,10 @@ a { color: inherit; }
 .shell { width: min(76rem, calc(100% - clamp(2rem, 9vw, 9rem))); margin-inline: auto; }
 
 .masthead {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--bg);
   min-height: 5.25rem;
   display: flex;
   align-items: center;
@@ -74,7 +82,22 @@ a { color: inherit; }
   gap: 0.35rem 1rem;
   padding-block: 0.55rem;
   padding-inline-start: max(0rem, calc(7rem - 4.5vw));
-  border-bottom: 1px solid var(--line);
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--bg);
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--line);
 }
 
 .home {
@@ -135,7 +158,13 @@ a { color: inherit; }
 }
 .intro, .details { grid-area: 1 / 1; min-width: 0; }
 .chart { grid-area: 1 / 2; }
-.hero:has(.details:not([hidden])) > .chart { align-self: start; }
+.hero:has(.details:not([hidden])) > .chart {
+  position: fixed;
+  top: 50%;
+  left: calc(50% + (min(76rem, 100vw - clamp(2rem, 9vw, 9rem)) - clamp(2rem, 6vw, 6rem)) * 0.4831 - min(76rem, 100vw - clamp(2rem, 9vw, 9rem)) / 2 + clamp(2rem, 6vw, 6rem));
+  width: calc((min(76rem, 100vw - clamp(2rem, 9vw, 9rem)) - clamp(2rem, 6vw, 6rem)) * 0.5169);
+  transform: translateY(-50%);
+}
 .date, .context, .contacts dt { font: 0.875rem/1.5 var(--font); }
 .identity {
   container-type: inline-size;
@@ -290,9 +319,9 @@ h1 {
   transform: translateY(-50%);
   text-decoration: none;
 }
-.experience { --y: 23%; }
-.projects { --y: 50%; }
-.contact { --y: 77%; }
+.about { --y: 23%; }
+.experience { --y: 50%; }
+.projects { --y: 77%; }
 .node-dot {
   flex: 0 0 1.25rem;
   aspect-ratio: 1;
@@ -308,25 +337,25 @@ h1 {
   line-height: 1.2;
   transition: color .2s, border-color .2s;
 }
+.network[data-output="about"] .about,
 .network[data-output="experience"] .experience,
-.network[data-output="projects"] .projects,
-.network[data-output="contact"] .contact {
+.network[data-output="projects"] .projects {
   color: var(--accent);
 }
+.network[data-output="about"] .about .node-name,
 .network[data-output="experience"] .experience .node-name,
-.network[data-output="projects"] .projects .node-name,
-.network[data-output="contact"] .contact .node-name {
+.network[data-output="projects"] .projects .node-name {
   border-color: var(--accent);
 }
+.network[data-output="about"] .about .node-dot,
 .network[data-output="experience"] .experience .node-dot,
-.network[data-output="projects"] .projects .node-dot,
-.network[data-output="contact"] .contact .node-dot {
+.network[data-output="projects"] .projects .node-dot {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 .wip-corner {
-  position: absolute;
+  position: fixed;
   inset: 0 auto auto 0;
-  z-index: 1;
+  z-index: 5;
   width: 8rem;
   height: 8rem;
   overflow: hidden;
@@ -393,20 +422,36 @@ html:not([data-enhanced]) .hero:has(.chapter:target) .intro { display: none; }
     padding-block: 2.75rem;
   }
   .intro, .details, .chart { grid-area: auto; }
-  .chart { width: min(100%, 37rem); }
-  .network { aspect-ratio: 1.5; min-height: 15rem; }
+  .chart { order: 1; }
+  .chart, .hero:has(.details:not([hidden])) > .chart {
+    position: static;
+    top: auto;
+    width: min(100%, 30rem);
+    transform: none;
+  }
+  .network { aspect-ratio: 1.7; min-height: 0; }
 }
 
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 2rem); }
-  .masthead { min-height: 4rem; padding-inline-start: 4rem; column-gap: 0.2rem; }
-  .wip-corner { transform: scale(0.7); transform-origin: top left; }
+  .masthead { min-height: 4rem; padding: 0.55rem 0 0; column-gap: 0.2rem; }
+  .wip-corner {
+    position: relative;
+    inset: auto;
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: auto;
+    margin-inline: calc(50% - 50vw);
+  }
+  .wip-ribbon {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
   .hero { gap: 1.35rem; padding-block: 2.5rem; }
   .highlights { margin-top: 0.9rem; padding-top: 0.75rem; }
   .motto { margin-top: 0.9rem; }
   .controls, .languages { gap: 0; }
-  .chart { width: 100%; }
-  .network { min-height: 12.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -29,6 +29,7 @@ const content = {
     highlight3: "Graduado en Ciencia e Ingeniería de Datos por la Universidad de Oviedo",
     motto: "“La mejor forma de predecir el futuro es inventarlo.”",
     sections: "Secciones",
+    about: "Sobre mí",
     experience: "Experiencia",
     projects: "Proyectos",
     contact: "Contacto",
@@ -45,6 +46,7 @@ const content = {
     highlight3: "Data Science and Engineering Graduate @ University of Oviedo",
     motto: "“The best way to predict the future is to invent it.”",
     sections: "Sections",
+    about: "About me",
     experience: "Experience",
     projects: "Projects",
     contact: "Contact",
@@ -138,7 +140,7 @@ function renderConnections(completeOnClick = false) {
 }
 
 function selectSection(completeOnClick = false) {
-  const active = nodes.find((node) => node.hash === location.hash);
+  const active = nodes.find((node) => node.hash === (location.hash === "#contacto" ? "#sobre-mi" : location.hash));
   const id = active?.hash.slice(1) ?? "";
   const details = document.querySelector(".details");
   intro.hidden = Boolean(active);
